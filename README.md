@@ -4,7 +4,7 @@
 
 A Next.js portfolio with a Three.js hero (a 3D laptop live-typing real deploy code), Framer Motion animations, and a dark "code editor" visual identity throughout.
 
-**Live:** _add your deployed URL here_ · **Stack:** Next.js · Three.js · Framer Motion · Tailwind CSS
+**Live:** [Pranav Deshmukh](https://pranav-deshmukh-port-folio.vercel.app/) · **Stack:** Next.js · Three.js · Framer Motion · Tailwind CSS
 
 </div>
 
