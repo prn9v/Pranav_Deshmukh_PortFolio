@@ -3,6 +3,7 @@ import { useRef, useMemo, useState, useEffect } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Float, Text, RoundedBox } from "@react-three/drei";
 import * as THREE from "three";
+import { profile, skills } from "@/lib/data";
 
 const CODE_LINES = [
   '@CircuitBreaker(name = "wallet")',
@@ -12,26 +13,31 @@ const CODE_LINES = [
   "await rag.groundAnswer(ctx)",
 ];
 
+const FEATURED_SKILLS = [
+  ...skills["Languages"].slice(0, 3),
+  ...skills["Frameworks"].slice(0, 3),
+  ...skills["AI / APIs"].slice(0, 2),
+];
+
 // Full "screen" script the laptop appears to be live-typing
 const SCREEN_SCRIPT = [
-  "$ node deploy.js --env=production",
+  "// profile.js",
+  "const dev = {",
+  `  name: "${profile.name}",`,
+  `  role: "${profile.role}",`,
+  `  cgpa: ${profile.cgpa},`,
+  `  leetcode: "${profile.leetcode} solved",`,
+  "  skills: [",
+  `    "${FEATURED_SKILLS.slice(0, 4).join('", "')}",`,
+  `    "${FEATURED_SKILLS.slice(4).join('", "')}"`,
+  "  ],",
+  '  bio: "Building scalable microservices',
+  '        and GenAI systems that ship."',
+  "};",
   "",
-  "> Building PayFlow gateway...",
-  "  ✓ auth-service      compiled",
-  "  ✓ payment-service    compiled",
-  "  ✓ wallet-service     compiled",
-  "  ✓ notification-svc   compiled",
+  "export default dev;",
   "",
-  '@CircuitBreaker(name = "wallet")',
-  "public Ledger updateLedger(TxnEvent e) {",
-  "  return wallet.apply(e);",
-  "}",
-  "",
-  "> Grounding Creatora RAG response...",
-  "const ctx = topChunks.join('\\n');",
-  "await gemini.ground(query, ctx);",
-  "",
-  "✓ All systems nominal.",
+  "✓ Ready to build.",
 ];
 
 /**
