@@ -1,51 +1,27 @@
 /** @type {import('tailwindcss').Config} */
 module.exports = {
-  darkMode: ["class"],
-  content: [
-    "./app/**/*.{js,jsx}",
-    "./components/**/*.{js,jsx}",
-  ],
+  content: ["./app/**/*.{js,jsx}", "./components/**/*.{js,jsx}"],
   theme: {
     extend: {
       colors: {
-        bg: {
-          DEFAULT: "#0a0a0f",
-          card: "#111318",
-          elevated: "#16181f",
-        },
-        border: "#22242c",
-        accent: {
-          DEFAULT: "#ff6b00",
-          dim: "#b04c00",
-          glow: "#ff8a3d",
-        },
-        cool: {
-          DEFAULT: "#00d9ff",
-        },
-        ink: {
-          DEFAULT: "#e8e6e3",
-          muted: "#8b8d98",
-          faint: "#54565f",
-        },
+        ink: "#0f0b29",
+        main: "var(--main)",
+        pop: "var(--pop)",
+        hot: "var(--hot)",
       },
       fontFamily: {
-        display: ["var(--font-display)"],
-        body: ["var(--font-body)"],
-        mono: ["var(--font-mono)"],
+        mono: ["var(--font-mono)", "monospace"],
       },
-      keyframes: {
-        blink: {
-          "0%, 49%": { opacity: 1 },
-          "50%, 100%": { opacity: 0 },
-        },
-        "float-slow": {
-          "0%, 100%": { transform: "translateY(0px)" },
-          "50%": { transform: "translateY(-14px)" },
-        },
+      fontSize: {
+        hero: ["clamp(2.7rem, 6.6vw, 6.2rem)", { lineHeight: "0.94", letterSpacing: "-0.035em" }],
+        section: ["clamp(2.5rem, 6.2vw, 5.5rem)", { lineHeight: "0.98", letterSpacing: "-0.03em" }],
+        project: ["clamp(2.75rem, 5vw, 4.5rem)", { lineHeight: "1", letterSpacing: "-0.03em" }],
       },
-      animation: {
-        blink: "blink 1s step-start infinite",
-        "float-slow": "float-slow 6s ease-in-out infinite",
+      maxWidth: { wide: "1320px" },
+      minHeight: { 11: "2.75rem" },
+      boxShadow: {
+        nav: "0 10px 30px rgb(15 11 41 / 0.18)",
+        lift: "0 30px 50px rgb(15 11 41 / 0.28)",
       },
     },
   },

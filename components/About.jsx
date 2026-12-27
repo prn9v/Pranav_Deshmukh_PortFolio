@@ -1,69 +1,72 @@
 "use client";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { profile } from "@/lib/data";
+import { Tilt } from "./Tilt";
+
+const stats = [
+  { value: profile.cgpa, label: "CGPA out of 10" },
+  { value: profile.leetcode, label: "LeetCode problems solved" },
+  { value: "1500+", label: "participants at the hackathon I organized" },
+];
 
 export function About() {
   return (
-    <section id="about" className="mx-auto max-w-6xl px-6 py-28">
-      <motion.p
-        initial={{ opacity: 0, y: 10 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        className="mb-3 font-mono text-sm text-accent"
-      >
-        01 — about
-      </motion.p>
+    <section id="about" className="overflow-hidden bg-white py-20 text-ink sm:py-28">
+      <div className="mx-auto grid max-w-wide gap-14 px-5 sm:px-8 lg:grid-cols-[1fr_1.5fr] lg:gap-20">
+        <motion.div
+          initial={{ rotate: -14, y: -60 }}
+          whileInView={{ rotate: -3, y: 0 }}
+          viewport={{ once: true, margin: "-80px" }}
+          transition={{ type: "spring", stiffness: 70, damping: 7 }}
+          style={{ transformOrigin: "50% -40%" }}
+          className="mx-auto w-full max-w-[340px]"
+        >
+          <Tilt amount={16}>
+            <div className="rounded-[28px] bg-main p-4 text-white shadow-lift transition-colors duration-700">
+              <div className="mx-auto mb-4 h-3 w-20 rounded-full bg-white" />
+              <Image
+                src="/profile.png"
+                alt="Pranav Deshmukh, smiling, in a white shirt"
+                width={763}
+                height={763}
+                sizes="340px"
+                className="aspect-square w-full rounded-2xl object-cover"
+              />
+              <p className="mt-4 text-4xl font-extrabold leading-none">Pranav</p>
+              <p className="text-4xl font-extralight leading-tight">Deshmukh</p>
+              <p className="mt-3 border-t border-white/40 pt-3 font-mono text-sm">{profile.location}</p>
+            </div>
+          </Tilt>
+        </motion.div>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
-        className="editor-frame overflow-hidden rounded-xl"
-      >
-        <div className="win-dots border-b border-border px-5 py-3">
-          <span className="red" />
-          <span className="yellow" />
-          <span className="green" />
-          <span className="ml-2 font-mono text-xs text-ink-muted">whoami.sh</span>
-        </div>
-        <div className="grid grid-cols-1 gap-8 p-8 md:grid-cols-5">
-          <div className="md:col-span-3">
-            <p className="font-mono text-sm leading-relaxed text-ink-muted">
-              <span className="text-accent">$</span> A Computer Science undergrad at{" "}
-              <span className="text-ink">{profile.college}</span>, currently
-              holding a <span className="text-accent">{profile.cgpa}/10 CGPA</span>.
+        <div>
+          <h2 className="text-section font-extrabold">
+            Hard problems, <span className="block font-extralight">boring infrastructure.</span>
+          </h2>
+          <div className="mt-8 max-w-[62ch] space-y-5 text-lg leading-relaxed">
+            <p>
+              I like taking a hard architecture problem apart (a payment ledger that can&apos;t
+              double-spend, a chatbot that can&apos;t hallucinate) and building the disciplined
+              infrastructure underneath that makes the interesting part possible: service discovery,
+              circuit breakers, event queues, vector retrieval.
             </p>
-            <p className="mt-4 leading-relaxed text-ink">
-              I like taking a hard architecture problem apart — a payment
-              ledger that can&apos;t double-spend, a chatbot that can&apos;t
-              hallucinate — and building the boring, disciplined
-              infrastructure underneath that makes the interesting part
-              possible: service discovery, circuit breakers, event queues,
-              vector retrieval.
-            </p>
-            <p className="mt-4 leading-relaxed text-ink-muted">
-              Outside of shipping code, I lead the GFG RBU technical chapter —
-              mentoring juniors, running GenAI & GitHub sessions, and
-              organizing a hackathon that pulled in 1,500+ participants.
+            <p>
+              I&apos;m a Computer Science undergrad at {profile.college}. Outside of shipping code, I
+              lead the GFG RBU technical chapter, mentoring juniors and running GenAI and GitHub
+              sessions.
             </p>
           </div>
-          <div className="flex flex-col justify-center gap-4 border-t border-border pt-6 md:col-span-2 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-            <Stat label="CGPA" value={`${profile.cgpa} / 10`} />
-            <Stat label="LeetCode Solved" value={profile.leetcode} />
-            <Stat label="Location" value={profile.location} />
-          </div>
+          <dl className="mt-12 grid gap-8 sm:grid-cols-3">
+            {stats.map((s) => (
+              <div key={s.label} className="flex flex-col-reverse justify-end">
+                <dt className="mt-2 max-w-[18ch]">{s.label}</dt>
+                <dd className="text-6xl font-extrabold tracking-tight text-main transition-colors duration-700">{s.value}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
-      </motion.div>
+      </div>
     </section>
-  );
-}
-
-function Stat({ label, value }) {
-  return (
-    <div>
-      <p className="font-mono text-xs uppercase tracking-wider text-ink-faint">{label}</p>
-      <p className="font-display text-xl font-semibold text-ink">{value}</p>
-    </div>
   );
 }
