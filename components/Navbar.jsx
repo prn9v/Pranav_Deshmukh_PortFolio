@@ -1,56 +1,76 @@
 "use client";
-import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { useState } from "react";
+import { Menu, Palette, X } from "lucide-react";
+import { profile } from "@/lib/data";
+import { useSite } from "./SiteProvider";
 
 const links = [
-  { href: "#about", label: "about.md" },
-  { href: "#skills", label: "skills.json" },
-  { href: "#projects", label: "projects/" },
-  { href: "#experience", label: "experience.log" },
-  { href: "#contact", label: "contact.sh" },
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
 ];
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const [open, setOpen] = useState(false);
+  const { colorway, nextColorway } = useSite();
 
   return (
-    <motion.header
-      initial={{ y: -60, opacity: 0 }}
-      animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.6, ease: "easeOut" }}
-      className={`fixed top-0 z-50 w-full transition-colors duration-300 ${
-        scrolled ? "bg-bg/90 backdrop-blur border-b border-border" : "bg-transparent"
-      }`}
-    >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#hero" className="win-dots flex items-center focus-ring">
-          <span className="red" />
-          <span className="yellow" />
-          <span className="green" />
-          <span className="ml-3 font-mono text-sm text-ink-muted">pranav@portfolio ~</span>
-        </a>
-        <ul className="hidden gap-6 font-mono text-sm text-ink-muted md:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a href={l.href} className="focus-ring transition-colors hover:text-accent">
-                {l.label}
-              </a>
-            </li>
-          ))}
-        </ul>
-        <a
-          href="#contact"
-          className="focus-ring hidden rounded-md border border-accent/60 px-4 py-1.5 font-mono text-sm text-accent transition-colors hover:bg-accent hover:text-bg md:inline-block"
-        >
-          ./hire_me
-        </a>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5">
+      <nav aria-label="Main" className="mx-auto max-w-wide rounded-2xl bg-white text-ink shadow-nav">
+        <div className="flex h-14 items-center justify-between gap-3 pl-5 pr-2">
+          <a href="#hero" className="focus-ring text-lg font-extrabold tracking-tight">
+            Pranav <span className="font-extralight">Deshmukh</span>
+          </a>
+          <ul className="hidden gap-1 md:flex">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a href={l.href} className="focus-ring block rounded-xl px-4 py-2 transition-colors hover:bg-ink hover:text-white">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={nextColorway}
+              aria-label={`Change colours. Now ${colorway.name}`}
+              title="Change colours"
+              className="focus-ring grid h-10 w-10 place-items-center rounded-xl bg-pop transition-transform hover:rotate-12"
+            >
+              <Palette size={19} />
+            </button>
+            <a
+              href={`mailto:${profile.email}`}
+              className="focus-ring hidden h-10 items-center rounded-xl bg-main px-5 font-semibold text-white transition-colors hover:bg-ink sm:flex"
+            >
+              Hire me
+            </a>
+            <button
+              type="button"
+              onClick={() => setOpen(!open)}
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+              aria-label={open ? "Close menu" : "Open menu"}
+              className="focus-ring grid h-10 w-10 place-items-center rounded-xl md:hidden"
+            >
+              {open ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+        </div>
+        {open && (
+          <ul id="mobile-menu" className="border-t border-ink/10 p-2 md:hidden">
+            {[...links, { href: "#contact", label: "Contact" }].map((l) => (
+              <li key={l.href}>
+                <a href={l.href} onClick={() => setOpen(false)} className="focus-ring block rounded-xl px-4 py-3 text-xl font-bold">
+                  {l.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
       </nav>
-    </motion.header>
+    </header>
   );
 }
